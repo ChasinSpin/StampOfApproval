@@ -22,7 +22,7 @@
 * [Construction](#construction)
 * [Installing](#installing)
 * [Reset to factory defaults](#reset-to-factory-defaults)
-* [Poor Fix](poor-fix)
+* [Poor Fix](#poor-fix)
 * [Specifications](#specifications)
 * [Developer Notes](#developer-notes)
 * [Release Notes](#release-notes)
