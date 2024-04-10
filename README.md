@@ -22,6 +22,7 @@
 * [Construction](#construction)
 * [Installing](#installing)
 * [Reset to factory defaults](#reset-to-factory-defaults)
+* [Poor Fix](poor-fix)
 * [Specifications](#specifications)
 * [Developer Notes](#developer-notes)
 * [Release Notes](#release-notes)
@@ -353,6 +354,25 @@ To reset, power up with a USB cable connected to a computer, fast double-tap the
 Drag and drop 
 `other/adafruit_feather_esp32s2_reversetft_factory_reset.uf2` onto FTHRS2BOOT drive and wait for reboot.
 
+## Poor Fix
+
+When any of the following is true:
+
+* Number of available satellites is <= 5
+* Fix is not a 3D solution
+* Position Dilution Of Precision (PDOP) < 3
+* Horizontal Dilution Of Precision (HDOP) < 3
+* Vertical Dilution Of Precision (VDOP) < 3
+
+Then there is not enough of a signal present from the GPS satellites to provide accurate timing or position information.  In this situation, SOA will change the top of the display to a Red Status and label it "Poor Fix".
+
+Poor Fix may occur when satellites are being acquired during startup. It can also occur when the signal conditions are poor. For example, if you have SOA inside a house or the view of the sky is obstructed outside (nearby building, trees, telescope, other metal, or people).
+
+It's quite normal for the signal to drop to Poor Fix status in a house where the receiver and antenna are on the top floor, with drywall, wood, and roof tarmac/rubber shingles above that. Sometimes, the signal may be worse during daylight and better at night when there is less sun interference. Placing the device on a ground floor with another floor above it is often enough to completely kill the signal.
+
+To get the best GPS reception, place the device outside. SOA refuses to output bad timing so that consistent results can be relied on. Please ensure you have a good signal. If you have to test indoors in some scenarios, then avoid placing the antenna near computers, other electronics, place high up and try to get near the top of the building. Placing by a window is often not sufficient satellite visibility given the reduced signal strength. GPS receivers require a full 360 view of the sky to obtain a good signal.
+
+Attempting to use SOA inside a building entirely depends on the construction of the building and where you have SOA placed within that building. In event of issues, try it outside. You indication that the signal is sufficient is SOA maintaining a "Good Fix".
 
 ## Specifications
 
